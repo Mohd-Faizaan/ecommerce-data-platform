@@ -1,0 +1,12 @@
+ecommerce_dbt:
+  target: docker
+  outputs:
+    docker:
+      type: postgres
+      host: warehouse-postgres
+      port: 5432
+      user: "{{ env_var('DBT_USER') }}"
+      password: "{{ env_var('DBT_PASSWORD') }}"
+      dbname: "{{ env_var('DBT_DBNAME') }}"
+      schema: public
+      threads: 4

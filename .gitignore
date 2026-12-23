@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Environment
+.env
+.env.*
+*.env
+dashboards/.admin-password
+docs/HANDOFF_PROMPT.md
+/PROJECT_PLAN.md
+/docs/PROJECT_PLAN.md
+/docs/PROGRESS.md
+*.bundle
+
+# Docker volumes (if any local data folders get created)
+minio-data/
+postgres-data/
+airflow-logs/
+
+# dbt
+dbt-projects/**/.user.yml
+dbt-projects/**/logs/
+dbt-projects/**/target/
+dbt-projects/**/dbt_packages/
+dbt-project/target/
+dbt-project/logs/
+dbt-project/dbt_packages/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+data-generator/output/*.csv
