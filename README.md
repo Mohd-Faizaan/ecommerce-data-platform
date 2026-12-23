@@ -24,6 +24,8 @@ Open [Metabase](http://127.0.0.1:3000) and sign in with `admin@ecommerce.local`.
 
 ## How data moves
 
+![Daily orders and streaming events through Spark, PostgreSQL and Metabase](docs/case-platform.png)
+
 ```mermaid
 flowchart LR
     subgraph Daily["Daily batch · Airflow"]
