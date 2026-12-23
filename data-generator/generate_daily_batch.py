@@ -2,7 +2,8 @@
 from faker import Faker
 import pandas as pd
 import random
-from datetime import datetime, timedelta
+import argparse
+from datetime import date
 
 fake = Faker("en_IN")
 
@@ -48,12 +49,19 @@ def generate_daily_inventory(products_df, order_date):
         })
     return pd.DataFrame(inventory)
 
+def parse_batch_date(value):
+    parsed = date.fromisoformat(value)
+    if parsed.isoformat() != value:
+        raise argparse.ArgumentTypeError("Use YYYY-MM-DD")
+    return parsed
+
+
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Generate daily orders and inventory.")
+    parser.add_argument("--date", type=parse_batch_date, default=date.today(),
+                        help="Logical date in YYYY-MM-DD format (defaults to today)")
+    order_date = parser.parse_args().date
     customers_df, products_df = load_master_data()
-
-    order_date = datetime.today()
-
-
     orders_df = generate_daily_orders(customers_df, products_df, order_date)
     inventory_df = generate_daily_inventory(products_df, order_date)
 

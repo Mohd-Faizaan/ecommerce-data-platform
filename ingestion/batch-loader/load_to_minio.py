@@ -35,8 +35,8 @@ def load_daily_data(target_date):
     inventory_ok = upload_file(inventory_file, f"inventory/{target_date}/inventory_{target_date}.csv")
 
     if not (orders_ok and inventory_ok):
-        print(f"\nWarning: some files for {target_date} were missing. "
-              f"Did you run generate_daily_batch.py for this date?")
+        raise SystemExit(f"Missing daily input for {target_date}. "
+                         "Run generate_daily_batch.py for this date.")
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Load generated CSVs into MinIO raw zone.")
